@@ -54,7 +54,7 @@
         "repo": "RonenMars/laterq"
       },
       "description": "The later skill: queue Claude Code jobs to run unattended at a set time through a launchd queue: prompts, npm dependency upgrades and single git actions, with a local web console. macOS only; needs a laterq clone with scripts/install.sh run.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "automation",
       "tags": ["queue", "schedule", "launchd", "headless", "claude-code", "macos", "npm"],
       "keywords": ["queue", "schedule", "launchd", "headless"],
