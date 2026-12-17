@@ -41,10 +41,11 @@ Manage *your published* npm packages. Pre-publish safety checks, a guarded publi
 
 ### [laterq](https://github.com/RonenMars/laterq)
 
-The `later` skill: queue a Claude Code job to run unattended at a set time, through a launchd queue on macOS. The plugin carries only the skill; clone laterq to `~/dev/laterq` and run its `scripts/install.sh` to start the runner.
+The `later` skill: queue a Claude Code job to run unattended at a set time, through a launchd queue on macOS. Jobs can be a prompt in a worktree, a dependency upgrade with `--npm` (npm install, lint, vitest and ncu, with network to the npm registry only), or a single git action such as push, merge or rerun CI. The plugin carries only the skill; clone laterq to `~/dev/laterq` and run its `scripts/install.sh` to start the runner and the queue's web console on `http://127.0.0.1:8796`.
 
 ```
 ~/dev/laterq/bin/later --at 21:15 --cwd ~/dev/worktrees/<repo>/<slug> --from claude-code "<prompt>"
+~/dev/laterq/bin/later --at 21:00 --cwd ~/dev/worktrees/<repo>/<slug> --npm --budget 15 --from claude-code "<upgrade prompt>"
 ~/dev/laterq/bin/later list
 ```
 
