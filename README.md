@@ -1,6 +1,6 @@
 # Ronen's Claude Code Marketplace
 
-A small marketplace of Claude Code plugins for working with npm. Add it once and install either (or both) plugins.
+A small marketplace of Claude Code plugins: npm tooling, a file-driven Ralph loop, and a queue for unattended Claude Code jobs. Add it once and install whichever you want.
 
 ## Install
 
@@ -13,6 +13,7 @@ Then install whichever you want:
 ```
 /plugin install npm-registry-manager@ronenmars
 /plugin install npm-package-owner@ronenmars
+/plugin install laterq@ronenmars
 ```
 
 ## Plugins
@@ -36,6 +37,15 @@ Manage *your published* npm packages. Pre-publish safety checks, a guarded publi
 /npm-publish patch
 /npm-downloads one-more-highlight last-month
 /npm-stats one-more-highlight
+```
+
+### [laterq](https://github.com/RonenMars/laterq)
+
+The `later` skill: queue a Claude Code job to run unattended at a set time, through a launchd queue on macOS. The plugin carries only the skill; clone laterq to `~/dev/laterq` and run its `scripts/install.sh` to start the runner.
+
+```
+~/dev/laterq/bin/later --at 21:15 --cwd ~/dev/worktrees/<repo>/<slug> --from claude-code "<prompt>"
+~/dev/laterq/bin/later list
 ```
 
 ## How they fit together
